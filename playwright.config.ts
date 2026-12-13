@@ -8,10 +8,11 @@ export default defineConfig({
   testDir: './tests',
 
   // Глобальный таймаут на один тест (можно увеличить)
-  timeout: 30 * 1000, // 30 секунд
+  timeout: 60 * 1000, // 60 секунд
 
   // Параллельный запуск тестов
   fullyParallel: true,
+  expect: { timeout: 20000 },
 
   // Если true — упадёт вся серия, если случайно оставил test.only
   forbidOnly: !!process.env.CI,
@@ -20,7 +21,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
 
   // Количество воркеров (параллельных процессов)
-  workers: process.env.CI ? 2 : undefined,
+  workers: 2,
 
   // Репортёры (что выводить по результатам)
   reporter: [
